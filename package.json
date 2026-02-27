@@ -1,0 +1,25 @@
+{
+  "name": "sun_matters_analemma",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "start": "vite --strictPort",
+    "review": "vite --strictPort",
+    "start:host": "vite --strictPort",
+    "serve": "vite --strictPort",
+    "build": "tsc && vite build",
+    "alpha:mov": "ffmpeg -y -framerate 60 -i output/sun_matters_analemma/%06d.png -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le output/sun_matters_analemma_alpha.mov",
+    "alpha:webm": "ffmpeg -y -framerate 60 -i output/sun_matters_analemma/%06d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 18 -b:v 0 output/sun_matters_analemma_alpha.webm"
+  },
+  "dependencies": {
+    "@motion-canvas/core": "^3.17.2",
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/ffmpeg": "^1.1.0"
+  },
+  "devDependencies": {
+    "@motion-canvas/ui": "^3.17.2",
+    "@motion-canvas/vite-plugin": "^3.17.2",
+    "typescript": "^5.2.2",
+    "vite": "^4.0.0"
+  }
+}
