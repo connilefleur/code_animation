@@ -9,7 +9,8 @@
     "serve": "vite --strictPort",
     "build": "tsc && vite build",
     "alpha:mov": "ffmpeg -y -framerate 60 -i output/sun_matters_analemma/%06d.png -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le output/sun_matters_analemma_alpha.mov",
-    "alpha:webm": "ffmpeg -y -framerate 60 -i output/sun_matters_analemma/%06d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 18 -b:v 0 output/sun_matters_analemma_alpha.webm"
+    "alpha:webm": "ffmpeg -y -framerate 60 -i output/sun_matters_analemma/%06d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 18 -b:v 0 output/sun_matters_analemma_alpha.webm",
+    "dev": "vite --strictPort"
   },
   "dependencies": {
     "@motion-canvas/core": "^3.17.2",

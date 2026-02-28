@@ -1,6 +1,7 @@
 import {Circle, Line, makeScene2D} from '@motion-canvas/2d';
 import {all, createRef, easeInOutCubic} from '@motion-canvas/core';
 import {SUN_MATTERS_BLUE, SUN_MATTERS_YELLOW} from '../theme/colors';
+import {BlackBackground} from './utils/background';
 import {analemmaPoints, circlePoints} from './utils/analemma';
 import {BrandWordmark} from './utils/brandWordmark';
 
@@ -14,6 +15,7 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <>
+      <BlackBackground />
       <Line
         ref={loop}
         points={fromCircle}

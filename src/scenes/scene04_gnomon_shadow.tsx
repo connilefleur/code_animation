@@ -1,6 +1,7 @@
 import {Circle, Line, Rect, makeScene2D} from '@motion-canvas/2d';
 import {all, createRef, createRefArray, sequence} from '@motion-canvas/core';
 import {SUN_MATTERS_BLUE, SUN_MATTERS_YELLOW} from '../theme/colors';
+import {BlackBackground} from './utils/background';
 import {analemmaPoints} from './utils/analemma';
 import {BrandWordmark} from './utils/brandWordmark';
 
@@ -14,6 +15,7 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <>
+      <BlackBackground />
       <Rect
         ref={gnomon}
         width={10}

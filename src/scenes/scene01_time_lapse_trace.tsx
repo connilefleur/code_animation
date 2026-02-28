@@ -1,7 +1,8 @@
-import {Circle, Line, Rect, makeScene2D} from '@motion-canvas/2d';
+import {Circle, Line, makeScene2D} from '@motion-canvas/2d';
 import {all, createRef, createSignal, tween} from '@motion-canvas/core';
 import {SUN_MATTERS_YELLOW} from '../theme/colors';
-import {analemmaPoints, samplePoint} from './utils/analemma';
+import {BlackBackground} from './utils/background';
+import {analemmaPoints, createPathSampler} from './utils/analemma';
 import {BrandWordmark} from './utils/brandWordmark';
 
 export default makeScene2D(function* (view) {
@@ -11,6 +12,7 @@ export default makeScene2D(function* (view) {
   const sun = createRef<Circle>();
 
   const points = analemmaPoints(480);
+  const sampler = createPathSampler(points);
   const progress = createSignal(0);
 
   const pacedProgress = () => {
@@ -21,7 +23,7 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <>
-      <Rect size={[1200, 2200]} fill={'#000000'} zIndex={-100} />
+      <BlackBackground />
       <Line
         ref={trace}
         points={points}
@@ -53,7 +55,7 @@ export default makeScene2D(function* (view) {
       />
       <Circle
         ref={sun}
-        position={() => samplePoint(points, pacedProgress())}
+        position={() => sampler.sample(pacedProgress())}
         size={44}
         fill={SUN_MATTERS_YELLOW}
       />

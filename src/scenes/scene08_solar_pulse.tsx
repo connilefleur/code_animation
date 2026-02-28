@@ -1,7 +1,8 @@
 import {Circle, Line, makeScene2D} from '@motion-canvas/2d';
 import {all, createRef, createSignal, easeInOutSine, tween} from '@motion-canvas/core';
 import {SUN_MATTERS_BLUE, SUN_MATTERS_YELLOW} from '../theme/colors';
-import {analemmaPoints, samplePoint} from './utils/analemma';
+import {BlackBackground} from './utils/background';
+import {analemmaPoints, createPathSampler} from './utils/analemma';
 import {BrandWordmark} from './utils/brandWordmark';
 
 export default makeScene2D(function* (view) {
@@ -11,9 +12,11 @@ export default makeScene2D(function* (view) {
 
   const travel = createSignal(0);
   const points = analemmaPoints(360, {scaleX: 220, scaleY: 500, offsetY: 30});
+  const sampler = createPathSampler(points);
 
   view.add(
     <>
+      <BlackBackground />
       <Line
         ref={base}
         points={points}
@@ -35,7 +38,7 @@ export default makeScene2D(function* (view) {
       />
       <Circle
         ref={sun}
-        position={() => samplePoint(points, travel())}
+        position={() => sampler.sample(travel())}
         size={42}
         fill={SUN_MATTERS_YELLOW}
         shadowColor={SUN_MATTERS_YELLOW}

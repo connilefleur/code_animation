@@ -3,6 +3,8 @@ export type Point2D = [number, number];
 export interface AnalemmaOptions {
   xScale?: number;
   yScale?: number;
+  scaleX?: number;
+  scaleY?: number;
   offsetY?: number;
   mirrorX?: boolean;
 }
@@ -14,12 +16,10 @@ export function analemmaAt(
   t: number,
   options: AnalemmaOptions = {},
 ): Point2D {
-  const {
-    xScale = 6.9,
-    yScale = 20.5,
-    offsetY = 20,
-    mirrorX = false,
-  } = options;
+  const xScale = options.xScale ?? options.scaleX ?? 6.9;
+  const yScale = options.yScale ?? options.scaleY ?? 20.5;
+  const offsetY = options.offsetY ?? 20;
+  const mirrorX = options.mirrorX ?? false;
 
   const u = Math.max(0, Math.min(1, t));
   const day = 1 + u * 365;
@@ -103,4 +103,60 @@ export function samplePoint(points: Point2D[], t: number): Point2D {
   const [x0, y0] = points[i0];
   const [x1, y1] = points[i1];
   return [x0 + (x1 - x0) * mix, y0 + (y1 - y0) * mix];
+}
+
+export interface PathSampler {
+  readonly totalLength: number;
+  sample(t: number): Point2D;
+}
+
+export function createPathSampler(points: Point2D[]): PathSampler {
+  const cumulativeLengths: number[] = [];
+  let totalLength = 0;
+
+  if (points.length > 0) {
+    cumulativeLengths[0] = 0;
+    for (let i = 1; i < points.length; i++) {
+      const [x0, y0] = points[i - 1];
+      const [x1, y1] = points[i];
+      totalLength += Math.hypot(x1 - x0, y1 - y0);
+      cumulativeLengths[i] = totalLength;
+    }
+  }
+
+  const sample = (t: number): Point2D => {
+    if (points.length === 0) {
+      return [0, 0];
+    }
+
+    if (points.length === 1 || totalLength === 0) {
+      return points[0];
+    }
+
+    const clamped = Math.max(0, Math.min(1, t));
+    const target = clamped * totalLength;
+    let index = 1;
+
+    while (index < cumulativeLengths.length && cumulativeLengths[index] < target) {
+      index++;
+    }
+
+    if (index >= points.length) {
+      return points[points.length - 1];
+    }
+
+    const startLength = cumulativeLengths[index - 1];
+    const endLength = cumulativeLengths[index];
+    const segmentLength = endLength - startLength;
+    const local = segmentLength === 0 ? 0 : (target - startLength) / segmentLength;
+
+    const [x0, y0] = points[index - 1];
+    const [x1, y1] = points[index];
+    return [x0 + (x1 - x0) * local, y0 + (y1 - y0) * local];
+  };
+
+  return {
+    totalLength,
+    sample,
+  };
 }

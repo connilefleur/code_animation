@@ -7,7 +7,8 @@ import {
   tween,
 } from '@motion-canvas/core';
 import {SUN_MATTERS_BLUE, SUN_MATTERS_YELLOW} from '../theme/colors';
-import {analemmaPoints, samplePoint} from './utils/analemma';
+import {BlackBackground} from './utils/background';
+import {analemmaPoints, createPathSampler} from './utils/analemma';
 import {BrandWordmark} from './utils/brandWordmark';
 
 export default makeScene2D(function* (view) {
@@ -21,6 +22,7 @@ export default makeScene2D(function* (view) {
   const travel = createSignal(0);
 
   const logoPoints = analemmaPoints(320, {scaleX: 220, scaleY: 500, offsetY: 30});
+  const sampler = createPathSampler(logoPoints);
 
   const earthPosition = () => {
     const angle = phase() * Math.PI * 2;
@@ -29,6 +31,7 @@ export default makeScene2D(function* (view) {
 
   view.add(
     <>
+      <BlackBackground />
       <Node ref={universe} scale={2.8}>
         <Line
           ref={orbitA}
@@ -81,7 +84,7 @@ export default makeScene2D(function* (view) {
         />
         <Circle
           ref={tracer}
-          position={() => samplePoint(logoPoints, travel())}
+          position={() => sampler.sample(travel())}
           size={36}
           fill={SUN_MATTERS_YELLOW}
         />
