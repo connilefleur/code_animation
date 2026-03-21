@@ -130,9 +130,9 @@
 
             <g transform="translate(540 840)">
               <path id="glowMark" fill="url(#markGlow)" opacity="0.18" filter="url(#softGlow)"></path>
-              <path id="heroMark" fill="url(#markGlow)"></path>
-              <path id="traceMark" fill="none" stroke="#faf138" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"></path>
-              <circle id="sunOrb" r="24" fill="#faf138"></circle>
+              <path id="heroMark" fill="none" stroke="#faf138" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path id="traceMark" fill="none" stroke="#faf138" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"></path>
+              <circle id="sunOrb" r="24" cx="0" cy="0" fill="#faf138"></circle>
             </g>
 
             <g fill="#b6dcf7" text-anchor="middle" font-family="Nunito Sans, Quicksand, Avenir Next Rounded, sans-serif">
@@ -145,15 +145,15 @@
         </section>
         <aside class="panel">
           <div class="eyebrow">Scene 01 validation</div>
-          <h1>Bottle-inspired analemma mark with a premium, tapered waist.</h1>
+          <h1>Scene-01 analemma traced as a clean sequential reveal.</h1>
           <p>
             This prototype keeps Motion Canvas untouched and adds a parallel SVG+GSAP route for fast silhouette tuning against the bottle reference.
           </p>
           <div class="pill"><span class="dot"></span><span>Looping morph preview active</span></div>
           <ul>
-            <li>Top lobe widened to echo the bottle mark.</li>
-            <li>Lower lobe tightened for a more elegant light-serum droplet finish.</li>
-            <li>Trace + orb retained so the Motion Canvas timing language still translates.</li>
+            <li>Uses the same analytic analemma basis as the Motion Canvas helper, scaled for the bottle mark.</li>
+            <li>Outline reveals first, the orb traces the path, then the final fill resolves at the end.</li>
+            <li>Prototype panel left intact; refinement is isolated to the core SVG analemma animation.</li>
           </ul>
           <p>
             Preview this route at <strong>/svg-gsap/</strong>. Once approved, the same geometry can be ported back into the shared analemma helper for scenes 02–10.
