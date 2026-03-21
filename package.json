@@ -7,7 +7,7 @@
     "review": "vite --strictPort",
     "start:host": "vite --strictPort",
     "serve": "vite --strictPort",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && vite build --config vite.svg-gsap.config.ts",
     "alpha:mov": "ffmpeg -y -framerate 60 -i output/sun_matters_analemma/%06d.png -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le output/sun_matters_analemma_alpha.mov",
     "alpha:webm": "ffmpeg -y -framerate 60 -i output/sun_matters_analemma/%06d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 18 -b:v 0 output/sun_matters_analemma_alpha.webm",
     "dev": "vite --strictPort"
@@ -15,7 +15,8 @@
   "dependencies": {
     "@motion-canvas/core": "^3.17.2",
     "@motion-canvas/2d": "^3.17.2",
-    "@motion-canvas/ffmpeg": "^1.1.0"
+    "@motion-canvas/ffmpeg": "^1.1.0",
+    "gsap": "^3.12.5"
   },
   "devDependencies": {
     "@motion-canvas/ui": "^3.17.2",
