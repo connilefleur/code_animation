@@ -1,0 +1,10 @@
+{
+  "taskId": "t-20260330-170935-svg-gsap-cross-fix",
+  "summary": "Create new SVG+GSAP version with exact orb path tracking and true middle crossover behavior",
+  "lockedPaths": [
+    "svg-gsap",
+    "analemma",
+    "orb",
+    "crossover"
+  ]
+}

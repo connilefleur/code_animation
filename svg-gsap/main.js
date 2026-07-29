@@ -2,33 +2,26 @@ import {gsap} from 'gsap';
 
 const heroMark = document.querySelector('#heroMark');
 const glowMark = document.querySelector('#glowMark');
-const traceMark = document.querySelector('#traceMark');
-const drawMaskPath = document.querySelector('#drawMaskPath');
-const traceMaskPath = document.querySelector('#traceMaskPath');
 const sunOrb = document.querySelector('#sunOrb');
 
-const TRACE_WINDOW = 0.18;
-
-const guidePath = [
+const openPath = [
   'M 0 -360',
-  'C 84 -360, 108 -250, 100 -120',
-  'C 92 24, 58 170, 0 320',
-  'C -20 382, -34 470, 0 655',
-  'C 34 470, 20 382, 0 320',
-  'C -58 170, -92 24, -100 -120',
-  'C -108 -250, -84 -360, 0 -360',
+  'C 88 -360, 118 -248, 106 -112',
+  'C 95 28, 60 178, 0 366',
+  'C -10 404, -26 456, -32 522',
+  'C -36 586, -18 636, 0 655',
+  'C 18 636, 36 586, 32 522',
+  'C 26 456, 10 404, 0 366',
+  'C -60 178, -95 28, -106 -112',
+  'C -118 -248, -88 -360, 0 -360',
 ].join(' ');
-const closedShape = `${guidePath} Z`;
+const closedPath = `${openPath} Z`;
 const state = {progress: 0};
 
-heroMark.setAttribute('d', closedShape);
-glowMark.setAttribute('d', closedShape);
-traceMark.setAttribute('d', closedShape);
-drawMaskPath.setAttribute('d', guidePath);
-traceMaskPath.setAttribute('d', guidePath);
+heroMark.setAttribute('d', openPath);
+glowMark.setAttribute('d', closedPath);
 
-const guideLength = drawMaskPath.getTotalLength();
-const traceWindowLength = TRACE_WINDOW * guideLength;
+const outlineLength = heroMark.getTotalLength();
 
 function setStrokeWindowByLength(node, totalLength, startLength, endLength) {
   const clampedStart = Math.max(0, Math.min(totalLength, startLength));
@@ -40,27 +33,23 @@ function setStrokeWindowByLength(node, totalLength, startLength, endLength) {
 
 function render() {
   const progress = Math.max(0, Math.min(1, state.progress));
-  const currentLength = progress * guideLength;
-  const traceStartLength = Math.max(0, currentLength - traceWindowLength);
-  const orbPoint = drawMaskPath.getPointAtLength(currentLength);
+  const currentLength = progress * outlineLength;
+  const orbPoint = heroMark.getPointAtLength(currentLength);
 
-  setStrokeWindowByLength(drawMaskPath, guideLength, 0, currentLength);
-  setStrokeWindowByLength(traceMaskPath, guideLength, traceStartLength, currentLength);
+  setStrokeWindowByLength(heroMark, outlineLength, 0, currentLength);
 
   sunOrb.setAttribute('cx', String(orbPoint.x));
   sunOrb.setAttribute('cy', String(orbPoint.y));
 }
 
-drawMaskPath.style.strokeDasharray = `0 ${guideLength}`;
-traceMaskPath.style.strokeDasharray = `0 ${guideLength}`;
+heroMark.style.strokeDasharray = `0 ${outlineLength}`;
 render();
 
-gsap.set(glowMark, {transformOrigin: 'center center', opacity: 0, scale: 0.98});
-gsap.set(heroMark, {transformOrigin: 'center center', opacity: 0.96});
-gsap.set(traceMark, {transformOrigin: 'center center', opacity: 0.24});
+gsap.set(glowMark, {transformOrigin: 'center center', opacity: 0, scale: 0.96});
+gsap.set(heroMark, {transformOrigin: 'center center', fill: 'none', opacity: 0.96});
 gsap.set(sunOrb, {transformOrigin: 'center center', opacity: 1, scale: 1});
 
-gsap.timeline({repeat: -1, repeatDelay: 0.35, defaults: {ease: 'none'}})
+gsap.timeline({repeat: -1, repeatDelay: 0.4, defaults: {ease: 'none'}})
   .fromTo(state, {progress: 0}, {
     progress: 1,
     duration: 4.8,
@@ -70,29 +59,29 @@ gsap.timeline({repeat: -1, repeatDelay: 0.35, defaults: {ease: 'none'}})
   .to(glowMark, {
     opacity: 1,
     scale: 1,
-    duration: 0.75,
+    duration: 0.8,
     ease: 'power2.out',
-  }, '-=0.04')
-  .to(traceMark, {
-    opacity: 0,
-    duration: 0.55,
+  }, '-=0.05')
+  .to(heroMark, {
+    fill: '#faf138',
+    duration: 0.8,
     ease: 'power2.out',
   }, '<')
   .to(sunOrb, {
     opacity: 0,
-    scale: 0.78,
-    duration: 0.4,
+    scale: 0.72,
+    duration: 0.45,
     ease: 'power2.in',
   }, '<')
-  .to({}, {duration: 0.65})
+  .to({}, {duration: 0.75})
   .set(state, {progress: 0, onUpdate: render})
-  .set(glowMark, {opacity: 0, scale: 0.98})
-  .set(traceMark, {opacity: 0.24})
+  .set(heroMark, {fill: 'none', opacity: 0.96})
+  .set(glowMark, {opacity: 0, scale: 0.96})
   .set(sunOrb, {opacity: 1, scale: 1})
   .call(render);
 
 gsap.to([heroMark, glowMark], {
-  rotate: 0.9,
+  rotate: 1.2,
   duration: 3.8,
   repeat: -1,
   yoyo: true,
@@ -101,7 +90,7 @@ gsap.to([heroMark, glowMark], {
 });
 
 gsap.to(sunOrb, {
-  scale: 1.08,
+  scale: 1.12,
   duration: 1.6,
   repeat: -1,
   yoyo: true,
